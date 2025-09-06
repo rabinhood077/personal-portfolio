@@ -1,0 +1,770 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>John Doe | 3D Portfolio</title>
+    <!-- Bootstrap CSS -->
+    <link href="{% static 'css/bootstrap.min.css' %}" rel="stylesheet" />
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <!-- Google Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Open+Sans:wght@300;400;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --primary: #6c63ff;
+        --secondary: #4a44c9;
+        --accent: #ff6b6b;
+        --dark: #272343;
+        --light: #ffffff;
+        --gray: #f3f3f3;
+        --dark-bg: #0f0c29;
+      }
+
+      body {
+        font-family: "Open Sans", sans-serif;
+        color: var(--dark);
+        overflow-x: hidden;
+        background: linear-gradient(to bottom, var(--dark-bg), #24243e);
+        color: var(--light);
+      }
+
+      h1,
+      h2,
+      h3,
+      h4,
+      h5,
+      h6 {
+        font-family: "Poppins", sans-serif;
+        font-weight: 700;
+      }
+
+      /* Navigation */
+      .navbar {
+        padding: 1.5rem 2rem;
+        background: rgba(15, 12, 41, 0.95) !important;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        transition: all 0.3s ease;
+      }
+
+      .navbar-brand {
+        font-weight: 700;
+        color: var(--primary);
+        font-size: 1.8rem;
+      }
+
+      .nav-link {
+        font-weight: 500;
+        margin: 0 0.5rem;
+        color: var(--light);
+        transition: all 0.3s ease;
+      }
+
+      .nav-link:hover {
+        color: var(--primary);
+      }
+
+      /* Hero Section */
+      .hero {
+        min-height: 100vh;
+        padding-top: 7rem;
+        background: linear-gradient(135deg, var(--dark-bg) 0%, #24243e 100%);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .hero-content {
+        position: relative;
+        z-index: 2;
+      }
+
+      .hero h1 {
+        font-weight: 700;
+        font-size: 3.5rem;
+        margin-bottom: 1.5rem;
+        background: linear-gradient(45deg, var(--primary), var(--accent));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+
+      .hero p {
+        font-size: 1.2rem;
+        margin-bottom: 2rem;
+        max-width: 600px;
+        color: #d3d3d3;
+      }
+
+      /* Profile Image */
+      .profile-container {
+        position: relative;
+        width: 300px;
+        height: 300px;
+        margin: 0 auto;
+      }
+
+      .profile-img {
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 5px solid var(--primary);
+        box-shadow: 0 0 30px rgba(108, 99, 255, 0.5);
+        transition: all 0.5s ease;
+      }
+
+      .profile-container:hover .profile-img {
+        transform: scale(1.05);
+        box-shadow: 0 0 40px rgba(108, 99, 255, 0.8);
+      }
+
+      /* 3D Cube */
+      .cube-container {
+        position: absolute;
+        right: 10%;
+        top: 30%;
+        width: 150px;
+        height: 150px;
+        perspective: 1000px;
+      }
+
+      .cube {
+        width: 100%;
+        height: 100%;
+        position: relative;
+        transform-style: preserve-3d;
+        animation: rotate 15s infinite linear;
+      }
+
+      .cube-face {
+        position: absolute;
+        width: 150px;
+        height: 150px;
+        background: rgba(108, 99, 255, 0.8);
+        border: 2px solid var(--light);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 2rem;
+        color: white;
+        box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
+        opacity: 0.8;
+      }
+
+      .cube-face.front {
+        transform: translateZ(75px);
+        background: rgba(108, 99, 255, 0.8);
+      }
+
+      .cube-face.back {
+        transform: rotateY(180deg) translateZ(75px);
+        background: rgba(74, 68, 201, 0.8);
+      }
+
+      .cube-face.right {
+        transform: rotateY(90deg) translateZ(75px);
+        background: rgba(108, 99, 255, 0.7);
+      }
+
+      .cube-face.left {
+        transform: rotateY(-90deg) translateZ(75px);
+        background: rgba(74, 68, 201, 0.7);
+      }
+
+      .cube-face.top {
+        transform: rotateX(90deg) translateZ(75px);
+        background: rgba(108, 99, 255, 0.6);
+      }
+
+      .cube-face.bottom {
+        transform: rotateX(-90deg) translateZ(75px);
+        background: rgba(74, 68, 201, 0.6);
+      }
+
+      @keyframes rotate {
+        from {
+          transform: rotateX(0) rotateY(0) rotateZ(0);
+        }
+        to {
+          transform: rotateX(360deg) rotateY(360deg) rotateZ(360deg);
+        }
+      }
+
+      /* Section Styling */
+      section {
+        padding: 5rem 0;
+      }
+
+      .section-title {
+        font-weight: 700;
+        margin-bottom: 3rem;
+        position: relative;
+        display: inline-block;
+        color: var(--light);
+      }
+
+      .section-title::after {
+        content: "";
+        position: absolute;
+        bottom: -10px;
+        left: 0;
+        width: 50px;
+        height: 4px;
+        background: var(--primary);
+      }
+
+      /* About Section */
+      .about {
+        background-color: rgba(15, 12, 41, 0.8);
+      }
+
+      /* Portfolio Section */
+      .portfolio {
+        background-color: rgba(36, 36, 62, 0.8);
+      }
+
+      /* Portfolio Cards with 3D effect */
+      .portfolio-item {
+        perspective: 1000px;
+        margin-bottom: 30px;
+      }
+
+      .portfolio-card {
+        width: 100%;
+        height: 300px;
+        position: relative;
+        transform-style: preserve-3d;
+        transition: transform 0.8s;
+        border-radius: 15px;
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+      }
+
+      .portfolio-item:hover .portfolio-card {
+        transform: rotateY(180deg);
+      }
+
+      .portfolio-card-front,
+      .portfolio-card-back {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        backface-visibility: hidden;
+        border-radius: 15px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        padding: 20px;
+      }
+
+      .portfolio-card-front {
+        background: linear-gradient(45deg, var(--primary), var(--secondary));
+        color: white;
+      }
+
+      .portfolio-card-back {
+        background: var(--dark);
+        color: var(--light);
+        transform: rotateY(180deg);
+      }
+
+      /* Skills Section */
+      .skills {
+        background-color: rgba(15, 12, 41, 0.8);
+      }
+
+      .skills-list {
+        list-style-type: none;
+        padding: 0;
+      }
+
+      .skills-list li {
+        background: rgba(255, 255, 255, 0.1);
+        margin-bottom: 15px;
+        padding: 15px 20px;
+        border-radius: 8px;
+        border-left: 4px solid var(--primary);
+        transition: all 0.3s ease;
+      }
+
+      .skills-list li:hover {
+        transform: translateX(10px);
+        background: rgba(108, 99, 255, 0.2);
+      }
+
+      .skill-icon {
+        color: var(--primary);
+        margin-right: 10px;
+        font-size: 1.2rem;
+      }
+
+      /* Contact Section */
+      .contact {
+        background: rgba(36, 36, 62, 0.8);
+      }
+
+      .contact-form {
+        background: rgba(15, 12, 41, 0.6);
+        padding: 30px;
+        border-radius: 15px;
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+      }
+
+      .contact-info {
+        background: rgba(15, 12, 41, 0.6);
+        padding: 30px;
+        border-radius: 15px;
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+        height: 100%;
+      }
+
+      .contact-details {
+        list-style-type: none;
+        padding: 0;
+      }
+
+      .contact-details li {
+        margin-bottom: 20px;
+        display: flex;
+        align-items: center;
+      }
+
+      .contact-icon {
+        width: 50px;
+        height: 50px;
+        background: var(--primary);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-right: 15px;
+        font-size: 1.2rem;
+      }
+
+      /* Footer */
+      footer {
+        background: var(--dark-bg);
+        color: white;
+        padding: 3rem 0;
+      }
+
+      .social-links {
+        font-size: 1.5rem;
+        margin: 20px 0;
+      }
+
+      .social-links a {
+        color: white;
+        margin: 0 10px;
+        transition: all 0.3s ease;
+      }
+
+      .social-links a:hover {
+        color: var(--primary);
+      }
+
+      /* Responsive Adjustments */
+      @media (max-width: 992px) {
+        .cube-container {
+          display: none;
+        }
+
+        .hero h1 {
+          font-size: 2.8rem;
+        }
+
+        .profile-container {
+          width: 250px;
+          height: 250px;
+          margin-bottom: 2rem;
+        }
+      }
+
+      @media (max-width: 768px) {
+        .hero h1 {
+          font-size: 2.2rem;
+        }
+
+        .profile-container {
+          width: 200px;
+          height: 200px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+      <div class="container">
+        <a class="navbar-brand" href="#">3D Portfolio</a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item">
+              <a class="nav-link" href="#home">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#about">About</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#portfolio">Portfolio</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#skills">Skills</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#contact">Contact</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+      <div class="cube-container">
+        <div class="cube">
+          <div class="cube-face front"><i class="fas fa-code"></i></div>
+          <div class="cube-face back"><i class="fas fa-paint-brush"></i></div>
+          <div class="cube-face right"><i class="fas fa-cube"></i></div>
+          <div class="cube-face left"><i class="fas fa-laptop"></i></div>
+          <div class="cube-face top"><i class="fas fa-mobile"></i></div>
+          <div class="cube-face bottom"><i class="fas fa-rocket"></i></div>
+        </div>
+      </div>
+      <div class="container">
+        <div class="row align-items-center">
+          <div class="col-lg-6 hero-content">
+            <h3>Hello, I'm</h3>
+            <h1>John Doe</h1>
+            <p>
+              I'm a creative front-end developer and UI/UX designer with passion
+              for 3D design and interactive experiences.
+            </p>
+            <a href="#portfolio" class="btn btn-primary btn-lg">View My Work</a>
+            <a href="#contact" class="btn btn-outline-primary btn-lg ms-2"
+              >Contact Me</a
+            >
+          </div>
+          <div class="col-lg-6 text-center">
+            <div class="profile-container">
+              <img
+                src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=774&q=80"
+                alt="John Doe"
+                class="profile-img"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+      <div class="container">
+        <h2 class="section-title">About Me</h2>
+        <div class="row">
+          <div class="col-lg-6">
+            <p class="lead">
+              I create amazing 3D web experiences that engage users.
+            </p>
+            <p>
+              With over 5 years of experience in web development and design, I
+              specialize in creating interactive 3D websites that stand out. My
+              work combines technical expertise with creative design to deliver
+              exceptional user experiences.
+            </p>
+            <p>
+              I'm passionate about pushing the boundaries of web design and
+              exploring new ways to integrate 3D elements into modern websites.
+            </p>
+          </div>
+          <div class="col-lg-6">
+            <div class="row">
+              <div class="col-md-6">
+                <div class="card mb-4 bg-dark text-light">
+                  <div class="card-body text-center">
+                    <i
+                      class="fas fa-project-diagram fa-3x mb-3 text-primary"
+                    ></i>
+                    <h3>75+</h3>
+                    <p>Projects Completed</p>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="card mb-4 bg-dark text-light">
+                  <div class="card-body text-center">
+                    <i class="fas fa-user fa-3x mb-3 text-primary"></i>
+                    <h3>50+</h3>
+                    <p>Happy Clients</p>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="card mb-4 bg-dark text-light">
+                  <div class="card-body text-center">
+                    <i class="fas fa-award fa-3x mb-3 text-primary"></i>
+                    <h3>12</h3>
+                    <p>Awards Received</p>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="card mb-4 bg-dark text-light">
+                  <div class="card-body text-center">
+                    <i class="fas fa-coffee fa-3x mb-3 text-primary"></i>
+                    <h3>999+</h3>
+                    <p>Cups of Coffee</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section id="portfolio" class="portfolio">
+      <div class="container">
+        <h2 class="section-title">My Portfolio</h2>
+        <div class="row">
+          <div class="col-md-4 portfolio-item">
+            <div class="portfolio-card">
+              <div class="portfolio-card-front">
+                <i class="fas fa-globe-americas fa-5x mb-4"></i>
+                <h3>3D Earth Project</h3>
+                <p>Interactive Globe</p>
+              </div>
+              <div class="portfolio-card-back">
+                <h3>3D Earth Project</h3>
+                <p>
+                  An interactive 3D globe built with Three.js that displays
+                  real-time data visualization.
+                </p>
+                <a href="#" class="btn btn-primary mt-3">View Project</a>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4 portfolio-item">
+            <div class="portfolio-card">
+              <div class="portfolio-card-front">
+                <i class="fas fa-cube fa-5x mb-4"></i>
+                <h3>3D Product Showcase</h3>
+                <p>E-commerce Experience</p>
+              </div>
+              <div class="portfolio-card-back">
+                <h3>3D Product Showcase</h3>
+                <p>
+                  A product visualization tool that allows customers to view
+                  items in 3D before purchasing.
+                </p>
+                <a href="#" class="btn btn-primary mt-3">View Project</a>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4 portfolio-item">
+            <div class="portfolio-card">
+              <div class="portfolio-card-front">
+                <i class="fas fa-gamepad fa-5x mb-4"></i>
+                <h3>WebGL Game</h3>
+                <p>Interactive Game</p>
+              </div>
+              <div class="portfolio-card-back">
+                <h3>WebGL Game</h3>
+                <p>
+                  A browser-based 3D game developed with WebGL and Three.js for
+                  immersive gameplay.
+                </p>
+                <a href="#" class="btn btn-primary mt-3">View Project</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="skills">
+      <div class="container">
+        <h2 class="section-title">My Skills</h2>
+        <div class="row">
+          <div class="col-lg-6">
+            <ul class="skills-list">
+              <li>
+                <i class="fas fa-code skill-icon"></i> HTML5, CSS3 & JavaScript
+              </li>
+              <li><i class="fas fa-cube skill-icon"></i> Three.js & WebGL</li>
+              <li>
+                <i class="fas fa-paint-brush skill-icon"></i> UI/UX Design
+              </li>
+              <li>
+                <i class="fas fa-mobile skill-icon"></i> Responsive Design
+              </li>
+            </ul>
+          </div>
+          <div class="col-lg-6">
+            <ul class="skills-list">
+              <li>
+                <i class="fas fa-database skill-icon"></i> Backend Integration
+              </li>
+              <li>
+                <i class="fas fa-rocket skill-icon"></i> Performance
+                Optimization
+              </li>
+              <li><i class="fas fa-shield-alt skill-icon"></i> Web Security</li>
+              <li>
+                <i class="fas fa-search skill-icon"></i> SEO Best Practices
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+      <div class="container">
+        <h2 class="section-title">Get In Touch</h2>
+        <div class="row">
+          <div class="col-lg-8">
+            <div class="contact-form">
+              <form>
+                <div class="row">
+                  <div class="col-md-6">
+                    <div class="mb-3">
+                      <input
+                        type="text"
+                        class="form-control form-control-lg bg-dark text-light"
+                        placeholder="Your Name"
+                      />
+                    </div>
+                  </div>
+                  <div class="col-md-6">
+                    <div class="mb-3">
+                      <input
+                        type="email"
+                        class="form-control form-control-lg bg-dark text-light"
+                        placeholder="Your Email"
+                      />
+                    </div>
+                  </div>
+                  <div class="col-12">
+                    <div class="mb-3">
+                      <input
+                        type="text"
+                        class="form-control form-control-lg bg-dark text-light"
+                        placeholder="Subject"
+                      />
+                    </div>
+                  </div>
+                  <div class="col-12">
+                    <div class="mb-3">
+                      <textarea
+                        class="form-control form-control-lg bg-dark text-light"
+                        rows="5"
+                        placeholder="Your Message"
+                      ></textarea>
+                    </div>
+                  </div>
+                  <div class="col-12">
+                    <button class="btn btn-primary btn-lg">Send Message</button>
+                  </div>
+                </div>
+              </form>
+            </div>
+          </div>
+          <div class="col-lg-4">
+            <div class="contact-info">
+              <h3 class="mb-4">Contact Details</h3>
+              <ul class="contact-details">
+                <li>
+                  <div class="contact-icon">
+                    <i class="fas fa-map-marker-alt"></i>
+                  </div>
+                  <div>
+                    <h5>Location</h5>
+                    <p>123 Design Street, Creative City</p>
+                  </div>
+                </li>
+                <li>
+                  <div class="contact-icon">
+                    <i class="fas fa-phone"></i>
+                  </div>
+                  <div>
+                    <h5>Phone</h5>
+                    <p>+1 (123) 456-7890</p>
+                  </div>
+                </li>
+                <li>
+                  <div class="contact-icon">
+                    <i class="fas fa-envelope"></i>
+                  </div>
+                  <div>
+                    <h5>Email</h5>
+                    <p>john.doe@example.com</p>
+                  </div>
+                </li>
+                <li>
+                  <div class="contact-icon">
+                    <i class="fas fa-clock"></i>
+                  </div>
+                  <div>
+                    <h5>Working Hours</h5>
+                    <p>Mon-Fri: 9AM - 5PM</p>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="text-center">
+      <div class="container">
+        <h3>3D Portfolio</h3>
+        <div class="social-links">
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-linkedin-in"></i></a>
+          <a href="#"><i class="fab fa-github"></i></a>
+        </div>
+        <p>&copy; 2023 3D Portfolio. All rights reserved.</p>
+      </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="{%static 'js/bootstrap.bundle.min.js' %}"></script>
+    <script>
+      // Navbar scroll effect
+      window.addEventListener("scroll", function () {
+        if (window.scrollY > 50) {
+          document.querySelector(".navbar").style.padding = "1rem 2rem";
+          document.querySelector(".navbar").style.boxShadow =
+            "0 5px 15px rgba(0, 0, 0, 0.1)";
+        } else {
+          document.querySelector(".navbar").style.padding = "1.5rem 2rem";
+          document.querySelector(".navbar").style.boxShadow =
+            "0 2px 10px rgba(0, 0, 0, 0.1)";
+        }
+      });
+    </script>
+  </body>
+</html>
